@@ -1,0 +1,60 @@
+# Vitae — SDD configuration (gentle-ai native SDD; file-backed store: openspec)
+# Regenerate/update via the sdd-init phase. Human-editable.
+
+project: vitae
+persistence: hybrid # files under openspec/ are the source of truth; mirrored/indexed in Engram
+language: en # hard contract — every generated artifact is English regardless of conversation language
+strict_tdd: true # per repo CLAUDE.md: "TDD is mandatory ... No implementation code before a test."
+
+context: |
+  Vitae — AI-powered platform turning Carlos Tangarife's career into a living
+  knowledge base (profile, recruiter chat, tailored CVs). Frontend: Angular 20
+  SSR (standalone, Signals, RxJS, Material). Backend: ASP.NET Core 10 / .NET 10
+  (Minimal APIs, OpenAPI). Data: PostgreSQL + pgvector (RDS). Clean Architecture
+  + DDD + Vertical Slice + SOLID; 3 bounded contexts — Career (core/source of
+  truth), Resume & Matching, AI/Conversation. Iteration 1 (current): Career
+  context only, zero AI. See docs/vision.md, docs/proposal-iteration-1.md,
+  docs/domain-model.md, docs/adr/0001-bounded-contexts-and-foundation-first.md.
+
+testing_capabilities:
+  detected: 2026-07-23
+  test_runner:
+    command: null
+    framework: null
+    note: >-
+      Not yet detectable — frontend/ and backend/ are scaffold-only
+      (README placeholders per docs/proposal-iteration-1.md open questions);
+      no package.json / .csproj / .sln committed yet. Re-detect once iteration 1
+      scaffolding (Angular CLI project, .NET solution) lands.
+  layers:
+    unit: false
+    integration: false
+    e2e: false
+  coverage:
+    available: false
+    command: null
+  quality:
+    linter: null
+    type_checker: null
+    formatter: null
+
+rules:
+  proposal:
+    require_capabilities_section: true
+  spec:
+    format: given-when-then
+    delta_specs: true
+  design:
+    require_decisions_section: true
+    boundary_rule: >-
+      Career core must never depend on Embedding/Vector/KnowledgeNode/
+      Conversation (docs/domain-model.md#boundary-rules).
+  tasks:
+    granular: true
+  apply:
+    strict_tdd: true
+    test_command: null # set once frontend/backend scaffolding + test runners exist; see testing_capabilities above
+  verify:
+    require_compliance_matrix: true
+  archive:
+    merge_into: openspec/specs
