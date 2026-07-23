@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------
+# Vitae — root .gitignore
+# ---------------------------------------------------------------------------
+
+# --- Local Pi runtime state ---
+.atl/
+
+# --- Local AI agent / editor tooling (per-developer, not part of Vitae) ---
+# These directories mirror multi-tool agent scaffolding and are machine-local.
+.config/
+.copilot/
+.cursor/
+.gemini/
+.pi/
+# Track only the project scope instructions inside .claude/, ignore the rest.
+.claude/*
+!.claude/CLAUDE.md
+
+# ---------------------------------------------------------------------------
+# .NET (backend — ASP.NET Core 9)
+# ---------------------------------------------------------------------------
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.userosscache
+*.suo
+project.lock.json
+artifacts/
+.vs/
+
+# ---------------------------------------------------------------------------
+# Node / Angular (frontend — Angular 20)
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+coverage/
+.nyc_output/
+
+# ---------------------------------------------------------------------------
+# IDEs / editors
+# ---------------------------------------------------------------------------
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Environment / secrets
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.local
+*.pem
+appsettings.*.local.json
