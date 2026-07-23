@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vitae.Career.Application\Vitae.Career.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3 is the current stable
+      provider release for EF Core 10 / .NET 10 (verified via the NuGet v3
+      flat-container index at apply time — providers do not work across
+      major EF Core versions, so the version must track EF Core 10 exactly).
+    -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <!--
+      Explicit pin so the whole solution's transitive graph (including
+      downstream test projects that only see this via ProjectReference)
+      resolves the SAME Microsoft.EntityFrameworkCore build that this
+      assembly is actually compiled against. Without this, Npgsql 10.0.3's
+      own floating floor (10.0.4) wins in downstream restores while this
+      project builds against 10.0.10 (pulled by Design below), producing a
+      CS1705 "higher version than referenced assembly" build error in any
+      project that references this one.
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.10" />
+    <!--
+      Design-time tooling for `dotnet ef migrations add` / `dotnet ef database
+      update`. Pinned to 10.0.10 to match the AspNetCore.OpenApi/OpenApi pins
+      from batch 1 (NU1903 advisory response) and to stay on the same EF Core
+      10 patch line as Npgsql's transitive Microsoft.EntityFrameworkCore.Relational
+      dependency.
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>
