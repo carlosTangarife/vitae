@@ -8,7 +8,7 @@ strict_tdd: true # per repo CLAUDE.md: "TDD is mandatory ... No implementation c
 
 context: |
   Vitae — AI-powered platform turning Carlos Tangarife's career into a living
-  knowledge base (profile, recruiter chat, tailored CVs). Frontend: Angular 20
+  knowledge base (profile, recruiter chat, tailored CVs). Frontend: Angular 21
   SSR (standalone, Signals, RxJS, Material). Backend: ASP.NET Core 10 / .NET 10
   (Minimal APIs, OpenAPI). Data: PostgreSQL + pgvector (RDS). Clean Architecture
   + DDD + Vertical Slice + SOLID; 3 bounded contexts — Career (core/source of

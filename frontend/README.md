@@ -1,13 +1,13 @@
 # Vitae — Frontend
 
-Angular 20 single-page application that renders the Vitae professional profile.
+Angular 21 single-page application that renders the Vitae professional profile.
 
 **Placeholder.** No application code yet — this directory is scaffolded in
 iteration 1.
 
 ## Planned (iteration 1)
 
-- Angular 20 with standalone components, Signals, and RxJS.
+- Angular 21 with standalone components, Signals, and RxJS.
 - Angular Material for UI.
 - Server-Side Rendering (SSR) for fast first paint and SEO.
 - **SEO (first-class):**

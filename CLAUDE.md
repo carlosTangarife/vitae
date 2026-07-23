@@ -28,7 +28,7 @@ for the current slice.
 
 ## Tech stack
 
-- **Frontend:** Angular 20 — Server-Side Rendering (SSR), Standalone Components,
+- **Frontend:** Angular 21 — Server-Side Rendering (SSR), Standalone Components,
   Signals, RxJS, Angular Material.
 - **Backend:** ASP.NET Core 10 / .NET 10 (LTS) — Minimal APIs, OpenAPI.
 - **Data:** PostgreSQL + pgvector (Amazon RDS).
@@ -63,7 +63,9 @@ canonical URLs + semantic HTML.
   the minimum to pass, then refactor. No implementation code before a test.
 - **Modern code only — use the vendor MCP servers so nothing is written blind:**
   - **Angular:** run the official Angular CLI MCP server (`npx @angular/cli mcp`)
-    and wire it into the AI host. It grounds generation in the current Angular
+    and wire it into the AI host — the CLI MCP reached **stable** status in
+    Angular v21, so targeting v21 aligns with the stable MCP. It grounds
+    generation in the current Angular
     best-practices guide (`@if`/`@for` control flow, `inject()`, standalone,
     signals) — never legacy patterns (`*ngIf`, `CommonModule`, constructor
     injection). Docs: https://angular.dev/ai/mcp

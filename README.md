@@ -27,7 +27,7 @@ consume Career; Career never consumes them.
 
 Iteration 1 uses the non-AI subset of this stack.
 
-- **Frontend:** Angular 20 · TypeScript · Angular Material · RxJS · Signals ·
+- **Frontend:** Angular 21 · TypeScript · Angular Material · RxJS · Signals ·
   Standalone components · SSR · SEO (JSON-LD · per-route meta · sitemap)
 - **Backend:** ASP.NET Core 10 · C# · Minimal APIs · OpenAPI
   — .NET 10 is the current LTS (Nov 2025); .NET 9 is STS with support ending
@@ -53,7 +53,7 @@ the single source of truth. There is **zero AI** in this iteration.
 
 | Path | Purpose |
 |---|---|
-| `frontend/` | Angular 20 SSR application (iteration 1). |
+| `frontend/` | Angular 21 SSR application (iteration 1). |
 | `backend/` | ASP.NET Core 10 solution (iteration 1). |
 | `infra/` | Infrastructure as code and deployment (later iterations). |
 | `docs/` | Vision, iteration proposals, domain model, and ADRs. |
