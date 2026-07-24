@@ -27,6 +27,11 @@
     <None Update="Ingestion\Fixtures\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <!-- Real canonical career dataset (backend/data/career-data.json) linked
+         into the test output as Data/career-data.json for RealDatasetIngestionTests. -->
+    <None Include="..\..\data\career-data.json" Link="Data\career-data.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>
