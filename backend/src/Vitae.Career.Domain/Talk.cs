@@ -10,10 +10,10 @@ public sealed class Talk
 {
     public Guid Id { get; }
     public string Title { get; }
-    public string? Conference { get; }
-    public DateOnly? Date { get; }
-    public string? Slides { get; }
-    public string? Recording { get; }
+    public string? Conference { get; private set; }
+    public DateOnly? Date { get; private set; }
+    public string? Slides { get; private set; }
+    public string? Recording { get; private set; }
 
     private Talk(
         Guid id,
@@ -41,5 +41,18 @@ public sealed class Talk
         Guard.AgainstNullOrWhiteSpace(title, "Talk.Title");
 
         return new Talk(Guid.NewGuid(), title, conference, date, slides, recording);
+    }
+
+    /// <summary>
+    /// Updates the mutable fields in place. <see cref="Title"/> is the natural
+    /// key (within its profile) and is never changed here. Additive support
+    /// for idempotent ingestion re-runs.
+    /// </summary>
+    public void UpdateDetails(string? conference, DateOnly? date, string? slides, string? recording)
+    {
+        Conference = conference;
+        Date = date;
+        Slides = slides;
+        Recording = recording;
     }
 }

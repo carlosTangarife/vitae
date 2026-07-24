@@ -8,11 +8,11 @@ public sealed class Company
 {
     public Guid Id { get; }
     public string Name { get; }
-    public string? Industry { get; }
-    public string? Country { get; }
-    public string? Website { get; }
-    public string? Logo { get; }
-    public string? Description { get; }
+    public string? Industry { get; private set; }
+    public string? Country { get; private set; }
+    public string? Website { get; private set; }
+    public string? Logo { get; private set; }
+    public string? Description { get; private set; }
 
     private Company(
         Guid id,
@@ -43,5 +43,21 @@ public sealed class Company
         Guard.AgainstNullOrWhiteSpace(name, "Company.Name");
 
         return new Company(Guid.NewGuid(), name, industry, country, website, logo, description);
+    }
+
+    /// <summary>
+    /// Updates the mutable descriptive fields in place. <see cref="Name"/> is
+    /// the natural key and is never changed here. Additive support for
+    /// idempotent ingestion re-runs (a corrected non-key field overwrites the
+    /// stored value rather than creating a duplicate row).
+    /// </summary>
+    public void UpdateDetails(
+        string? industry, string? country, string? website, string? logo, string? description)
+    {
+        Industry = industry;
+        Country = country;
+        Website = website;
+        Logo = logo;
+        Description = description;
     }
 }

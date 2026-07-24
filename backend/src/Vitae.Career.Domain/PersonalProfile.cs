@@ -14,18 +14,18 @@ public sealed class PersonalProfile
     private readonly List<Talk> _talks = [];
 
     public Guid Id { get; }
-    public string FirstName { get; }
-    public string LastName { get; }
-    public string Headline { get; }
-    public string Summary { get; }
+    public string FirstName { get; private set; }
+    public string LastName { get; private set; }
+    public string Headline { get; private set; }
+    public string Summary { get; private set; }
     public string Email { get; }
-    public string? Location { get; }
-    public string? LinkedIn { get; }
-    public string? GitHub { get; }
-    public string? Website { get; }
-    public int? YearsOfExperience { get; }
-    public string? CurrentRole { get; }
-    public string? ProfilePicture { get; }
+    public string? Location { get; private set; }
+    public string? LinkedIn { get; private set; }
+    public string? GitHub { get; private set; }
+    public string? Website { get; private set; }
+    public int? YearsOfExperience { get; private set; }
+    public string? CurrentRole { get; private set; }
+    public string? ProfilePicture { get; private set; }
     public DateTimeOffset CreatedAt { get; }
     public DateTimeOffset? UpdatedAt { get; private set; }
 
@@ -104,6 +104,43 @@ public sealed class PersonalProfile
             currentRole,
             profilePicture,
             createdAt ?? DateTimeOffset.UtcNow);
+    }
+
+    /// <summary>
+    /// Updates the mutable profile fields in place, re-validating the required
+    /// invariants exactly as <see cref="Create"/> does. <see cref="Email"/> is
+    /// the natural key and is never changed here. Additive support for
+    /// idempotent ingestion re-runs.
+    /// </summary>
+    public void UpdateDetails(
+        string firstName,
+        string lastName,
+        string headline,
+        string summary,
+        string? location,
+        string? linkedIn,
+        string? gitHub,
+        string? website,
+        int? yearsOfExperience,
+        string? currentRole,
+        string? profilePicture)
+    {
+        Guard.AgainstNullOrWhiteSpace(firstName, "PersonalProfile.FirstName");
+        Guard.AgainstNullOrWhiteSpace(lastName, "PersonalProfile.LastName");
+        Guard.AgainstNullOrWhiteSpace(headline, "PersonalProfile.Headline");
+        Guard.AgainstNullOrWhiteSpace(summary, "PersonalProfile.Summary");
+
+        FirstName = firstName;
+        LastName = lastName;
+        Headline = headline;
+        Summary = summary;
+        Location = location;
+        LinkedIn = linkedIn;
+        GitHub = gitHub;
+        Website = website;
+        YearsOfExperience = yearsOfExperience;
+        CurrentRole = currentRole;
+        ProfilePicture = profilePicture;
     }
 
     public void AddExperience(Experience experience)

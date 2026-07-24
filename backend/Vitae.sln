@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vitae.Api.Integration.Tests
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vitae.Career.Infrastructure.Tests", "tests\Vitae.Career.Infrastructure.Tests\Vitae.Career.Infrastructure.Tests.csproj", "{7810037E-E08D-4DD7-BFD4-5993156E6A7A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vitae.Ingestion", "src\Vitae.Ingestion\Vitae.Ingestion.csproj", "{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -143,6 +145,18 @@ Global
 		{7810037E-E08D-4DD7-BFD4-5993156E6A7A}.Release|x64.Build.0 = Release|Any CPU
 		{7810037E-E08D-4DD7-BFD4-5993156E6A7A}.Release|x86.ActiveCfg = Release|Any CPU
 		{7810037E-E08D-4DD7-BFD4-5993156E6A7A}.Release|x86.Build.0 = Release|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Debug|x64.Build.0 = Debug|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Debug|x86.Build.0 = Debug|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Release|x64.ActiveCfg = Release|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Release|x64.Build.0 = Release|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Release|x86.ActiveCfg = Release|Any CPU
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -157,5 +171,6 @@ Global
 		{01EBE7EB-2EEA-414F-ABF2-8A0B773AFB6C} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{0404545D-A8F2-41D9-8C00-04037289EC97} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{7810037E-E08D-4DD7-BFD4-5993156E6A7A} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{AF3DDD3D-3174-4E23-997E-FB11F8EA996C} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

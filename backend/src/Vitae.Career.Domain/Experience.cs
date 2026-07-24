@@ -15,19 +15,19 @@ public sealed class Experience
     public Guid Id { get; }
     public Company Company { get; }
     public string Title { get; }
-    public string? EmploymentType { get; }
+    public string? EmploymentType { get; private set; }
     public DateOnly StartDate { get; }
-    public DateOnly? EndDate { get; }
-    public bool Current { get; }
-    public string? Summary { get; }
+    public DateOnly? EndDate { get; private set; }
+    public bool Current { get; private set; }
+    public string? Summary { get; private set; }
 
     /// <summary>Free-text field — design.md decision #3 (not a lookup entity).</summary>
-    public string? BusinessDomain { get; }
+    public string? BusinessDomain { get; private set; }
 
-    public string? ArchitectureOverview { get; }
-    public int? TeamSize { get; }
-    public string? Methodology { get; }
-    public string? AchievementsSummary { get; }
+    public string? ArchitectureOverview { get; private set; }
+    public int? TeamSize { get; private set; }
+    public string? Methodology { get; private set; }
+    public string? AchievementsSummary { get; private set; }
 
     public IReadOnlyList<Project> Projects => _projects;
     public IReadOnlyList<ExperienceSkill> Skills => _skills;
@@ -127,6 +127,50 @@ public sealed class Experience
             teamSize,
             methodology,
             achievementsSummary);
+    }
+
+    /// <summary>
+    /// Updates the mutable fields in place, re-validating the Experience
+    /// temporal invariant against the (immutable) <see cref="StartDate"/>
+    /// exactly as <see cref="Create"/> does — the natural key
+    /// (Company + Title + StartDate) is never changed here. Additive support
+    /// for idempotent ingestion re-runs.
+    /// </summary>
+    public void UpdateDetails(
+        bool current,
+        DateOnly? endDate,
+        string? employmentType,
+        string? summary,
+        string? businessDomain,
+        string? architectureOverview,
+        int? teamSize,
+        string? methodology,
+        string? achievementsSummary)
+    {
+        if (current && endDate is not null)
+        {
+            throw new DomainValidationException("A current Experience must not have an EndDate.");
+        }
+
+        if (!current && endDate is null)
+        {
+            throw new DomainValidationException("A non-current Experience requires an EndDate.");
+        }
+
+        if (endDate is not null && StartDate > endDate.Value)
+        {
+            throw new DomainValidationException("Experience.StartDate must not be after EndDate.");
+        }
+
+        Current = current;
+        EndDate = endDate;
+        EmploymentType = employmentType;
+        Summary = summary;
+        BusinessDomain = businessDomain;
+        ArchitectureOverview = architectureOverview;
+        TeamSize = teamSize;
+        Methodology = methodology;
+        AchievementsSummary = achievementsSummary;
     }
 
     internal void AddProject(Project project)

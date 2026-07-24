@@ -1,0 +1,713 @@
+{
+  "companies": [
+    {
+      "key": "sombra",
+      "name": "Sombra",
+      "industry": "Software Consultancy",
+      "country": "Ukraine",
+      "description": "Global software development and AI consulting company founded in 2013 in Lviv, Ukraine, delivering solutions for clients across the United States, Canada, and Europe."
+    },
+    {
+      "key": "avenue-code",
+      "name": "Avenue Code",
+      "industry": "Software Consultancy",
+      "country": "USA",
+      "description": "Software consultancy specializing in digital transformation and AI services."
+    },
+    {
+      "key": "grupo-ditech",
+      "name": "Grupo Ditech",
+      "industry": "IT Services",
+      "country": "Spain",
+      "description": "Spanish company specialized in talent search and IT service delivery."
+    },
+    {
+      "key": "ceiba-software",
+      "name": "Ceiba Software",
+      "industry": "Software",
+      "country": "Colombia",
+      "description": "Medellin-based nearshore software development company (founded 2005) offering custom software, staff augmentation, and agile delivery teams; Great Place to Work and CMMI Level 5 certified."
+    },
+    {
+      "key": "xpertgroup-sas",
+      "name": "XpertGroup SAS",
+      "industry": "Technology",
+      "country": "Colombia",
+      "description": "Colombian technology consulting firm focused on digital transformation, delivering custom software development, data analytics, and cloud solutions."
+    },
+    {
+      "key": "newshore",
+      "name": "Newshore",
+      "industry": "Airline Software Solutions",
+      "country": "Spain",
+      "description": "Barcelona-based travel technology company (founded 2008, now part of FLYR) providing e-commerce, booking, and content-management software for airlines."
+    },
+    {
+      "key": "datasoft",
+      "name": "Datasoft",
+      "industry": "Software",
+      "country": "Colombia",
+      "description": "Software development company based in Manizales, Caldas, Colombia (founded 2002), building tailored solutions for the public sector, banking, and tax and payment processing."
+    }
+  ],
+  "technologies": [
+    { "key": "react", "name": "React", "category": "Frontend" },
+    { "key": "typescript", "name": "TypeScript", "category": "Language" },
+    { "key": "vite", "name": "Vite", "category": "Frontend" },
+    { "key": "chakra-ui", "name": "Chakra UI", "category": "Frontend" },
+    { "key": "dotnet-8", "name": ".NET 8", "category": "Backend" },
+    { "key": "azure-devops", "name": "Azure DevOps", "category": "DevOps" },
+    { "key": "docker", "name": "Docker", "category": "DevOps" },
+    { "key": "vitest", "name": "Vitest", "category": "Testing" },
+    { "key": "bugsnag", "name": "Bugsnag", "category": "DevOps" },
+    { "key": "turborepo", "name": "Turborepo", "category": "DevOps" },
+    { "key": "twilio", "name": "Twilio", "category": "Cloud" },
+    { "key": "cursor", "name": "Cursor", "category": "Tool" },
+    { "key": "angular", "name": "Angular", "category": "Frontend" },
+    { "key": "ionic", "name": "Ionic", "category": "Frontend" },
+    { "key": "nodejs", "name": "Node.js", "category": "Backend" },
+    { "key": "aws-lambda", "name": "AWS Lambda", "category": "Cloud" },
+    { "key": "aws-dynamodb", "name": "Amazon DynamoDB", "category": "Database" },
+    { "key": "aws-s3", "name": "Amazon S3", "category": "Cloud" },
+    { "key": "aws-cognito", "name": "Amazon Cognito", "category": "Cloud" },
+    { "key": "serverless", "name": "Serverless Framework", "category": "Cloud" },
+    { "key": "selenium", "name": "Selenium", "category": "Testing" },
+    { "key": "playwright", "name": "Playwright", "category": "Testing" },
+    { "key": "contentful", "name": "Contentful", "category": "CMS" },
+    { "key": "wordpress", "name": "WordPress", "category": "CMS" },
+    { "key": "dotnet-core", "name": ".NET Core", "category": "Backend" },
+    { "key": "csharp", "name": "C#", "category": "Language" },
+    { "key": "mvc", "name": "ASP.NET MVC", "category": "Backend" },
+    { "key": "linq", "name": "LINQ", "category": "Backend" },
+    { "key": "hangfire", "name": "Hangfire", "category": "Backend" },
+    { "key": "kendo-ui", "name": "Kendo UI", "category": "Frontend" },
+    { "key": "sql-server", "name": "SQL Server", "category": "Database" },
+    { "key": "specflow", "name": "SpecFlow", "category": "Testing" },
+    { "key": "gherkin", "name": "Gherkin", "category": "Testing" },
+    { "key": "azure-ad-b2c", "name": "Azure AD B2C", "category": "Cloud" },
+    { "key": "msal", "name": "MSAL", "category": "Cloud" },
+    { "key": "signalr", "name": "SignalR", "category": "Backend" },
+    { "key": "microservices", "name": "Microservices", "category": "Architecture" },
+    { "key": "redis", "name": "Redis Cache", "category": "Database" },
+    { "key": "app-insights", "name": "Application Insights", "category": "Cloud" },
+    { "key": "blob-storage", "name": "Azure Blob Storage", "category": "Cloud" },
+    { "key": "docuware", "name": "DocuWare", "category": "Tool" },
+    { "key": "bootstrap", "name": "Bootstrap", "category": "Frontend" },
+    { "key": "materialize", "name": "Materialize", "category": "Frontend" },
+    { "key": "webpack", "name": "Webpack", "category": "Frontend" },
+    { "key": "vue", "name": "Vue.js", "category": "Frontend" },
+    { "key": "web-components", "name": "Web Components", "category": "Frontend" },
+    { "key": "nestjs", "name": "NestJS", "category": "Backend" },
+    { "key": "typeorm", "name": "TypeORM", "category": "Backend" },
+    { "key": "postgresql", "name": "PostgreSQL", "category": "Database" },
+    { "key": "storybook", "name": "Storybook", "category": "Frontend" },
+    { "key": "angularjs", "name": "AngularJS", "category": "Frontend" },
+    { "key": "react-native", "name": "React Native", "category": "Frontend" },
+    { "key": "sonarqube", "name": "SonarQube", "category": "DevOps" },
+    { "key": "jenkins", "name": "Jenkins", "category": "DevOps" },
+    { "key": "nunit", "name": "NUnit", "category": "Testing" },
+    { "key": "easychart", "name": "EasyChart", "category": "Frontend" },
+    { "key": "javascript", "name": "JavaScript", "category": "Language" },
+    { "key": "html", "name": "HTML", "category": "Frontend" },
+    { "key": "css", "name": "CSS", "category": "Frontend" },
+    { "key": "umbraco", "name": "Umbraco CMS", "category": "CMS" },
+    { "key": "dotnet-framework", "name": ".NET Framework", "category": "Backend" },
+    { "key": "oracle", "name": "Oracle Database", "category": "Database" },
+    { "key": "plsql", "name": "PL/SQL", "category": "Database" },
+    { "key": "php", "name": "PHP", "category": "Language" }
+  ],
+  "skills": [
+    { "key": "react", "name": "React", "category": "Frontend Engineering" },
+    { "key": "typescript", "name": "TypeScript", "category": "Frontend Engineering" },
+    { "key": "angular", "name": "Angular", "category": "Frontend Engineering" },
+    { "key": "vue", "name": "Vue", "category": "Frontend Engineering" },
+    { "key": "vite", "name": "Vite", "category": "Frontend Engineering" },
+    { "key": "webpack", "name": "Webpack", "category": "Frontend Engineering" },
+    { "key": "chakra-ui", "name": "Chakra UI", "category": "Frontend Engineering" },
+    { "key": "ionic", "name": "Ionic", "category": "Frontend Engineering" },
+    { "key": "sass", "name": "SASS/SCSS", "category": "Frontend Engineering" },
+    { "key": "storybook", "name": "Storybook", "category": "Frontend Engineering" },
+    { "key": "web-components", "name": "Web Components", "category": "Frontend Engineering" },
+    { "key": "responsive-design", "name": "Responsive Design", "category": "Frontend Engineering" },
+    { "key": "mobile-first", "name": "Mobile-First", "category": "Frontend Engineering" },
+    { "key": "nodejs", "name": "Node.js", "category": "Backend Engineering" },
+    { "key": "csharp", "name": "C#", "category": "Backend Engineering" },
+    { "key": "dotnet-core", "name": ".NET Core", "category": "Backend Engineering" },
+    { "key": "nestjs", "name": "NestJS", "category": "Backend Engineering" },
+    { "key": "express", "name": "Express", "category": "Backend Engineering" },
+    { "key": "clean-architecture", "name": "Clean Architecture", "category": "Backend Engineering" },
+    { "key": "hexagonal-architecture", "name": "Hexagonal Architecture", "category": "Backend Engineering" },
+    { "key": "solid", "name": "SOLID", "category": "Backend Engineering" },
+    { "key": "microservices", "name": "Microservices", "category": "Backend Engineering" },
+    { "key": "monoliths", "name": "Monoliths", "category": "Backend Engineering" },
+    { "key": "cqrs", "name": "CQRS", "category": "Backend Engineering" },
+    { "key": "signalr", "name": "SignalR", "category": "Backend Engineering" },
+    { "key": "mvc", "name": "MVC", "category": "Backend Engineering" },
+    { "key": "dependency-injection", "name": "Dependency Injection", "category": "Backend Engineering" },
+    { "key": "api-design", "name": "API Design", "category": "Backend Engineering" },
+    { "key": "aws-lambda", "name": "AWS Lambda", "category": "Cloud & Infrastructure" },
+    { "key": "api-gateway", "name": "API Gateway", "category": "Cloud & Infrastructure" },
+    { "key": "dynamodb", "name": "DynamoDB", "category": "Cloud & Infrastructure" },
+    { "key": "s3", "name": "S3", "category": "Cloud & Infrastructure" },
+    { "key": "cloudfront", "name": "CloudFront", "category": "Cloud & Infrastructure" },
+    { "key": "azure-devops", "name": "Azure DevOps", "category": "Cloud & Infrastructure" },
+    { "key": "azure-app-service", "name": "Azure App Service", "category": "Cloud & Infrastructure" },
+    { "key": "cognito", "name": "Cognito", "category": "Cloud & Infrastructure" },
+    { "key": "cloudwatch", "name": "CloudWatch", "category": "Cloud & Infrastructure" },
+    { "key": "sns-sqs", "name": "SNS/SQS", "category": "Cloud & Infrastructure" },
+    { "key": "postgresql", "name": "PostgreSQL", "category": "Database & Data" },
+    { "key": "sql-server", "name": "SQL Server", "category": "Database & Data" },
+    { "key": "mongodb", "name": "MongoDB", "category": "Database & Data" },
+    { "key": "oracle", "name": "Oracle", "category": "Database & Data" },
+    { "key": "typeorm", "name": "TypeORM", "category": "Database & Data" },
+    { "key": "query-optimization", "name": "Query Optimization", "category": "Database & Data" },
+    { "key": "indexing", "name": "Indexing", "category": "Database & Data" },
+    { "key": "plsql", "name": "PL/SQL", "category": "Database & Data" },
+    { "key": "vitest", "name": "Vitest", "category": "Testing & Quality" },
+    { "key": "cypress", "name": "Cypress", "category": "Testing & Quality" },
+    { "key": "playwright", "name": "Playwright", "category": "Testing & Quality" },
+    { "key": "jest", "name": "Jest", "category": "Testing & Quality" },
+    { "key": "specflow", "name": "SpecFlow", "category": "Testing & Quality" },
+    { "key": "sonarqube", "name": "SonarQube", "category": "Testing & Quality" },
+    { "key": "bdd-tdd", "name": "BDD/TDD", "category": "Testing & Quality" },
+    { "key": "e2e-testing", "name": "E2E Testing", "category": "Testing & Quality" },
+    { "key": "docker", "name": "Docker", "category": "DevOps & Tools" },
+    { "key": "cicd", "name": "CI/CD Pipelines", "category": "DevOps & Tools" },
+    { "key": "github-actions", "name": "GitHub Actions", "category": "DevOps & Tools" },
+    { "key": "jenkins", "name": "Jenkins", "category": "DevOps & Tools" },
+    { "key": "serverless", "name": "Serverless Framework", "category": "DevOps & Tools" },
+    { "key": "git", "name": "Git", "category": "DevOps & Tools" },
+    { "key": "jira", "name": "Jira", "category": "DevOps & Tools" },
+    { "key": "cursor", "name": "Cursor", "category": "AI-Assisted Development" },
+    { "key": "chatgpt", "name": "ChatGPT", "category": "AI-Assisted Development" },
+    { "key": "automated-workflows", "name": "Automated Workflows", "category": "AI-Assisted Development" },
+    { "key": "prompt-engineering", "name": "Prompt Engineering", "category": "AI-Assisted Development" },
+    { "key": "gherkin", "name": "Gherkin Language", "category": "AI-Assisted Development" },
+    { "key": "agile-scrum", "name": "Agile/Scrum", "category": "Methodologies" },
+    { "key": "clean-code", "name": "Clean Code", "category": "Methodologies" },
+    { "key": "ddd", "name": "DDD", "category": "Methodologies" },
+    { "key": "design-patterns", "name": "Design Patterns", "category": "Methodologies" },
+    { "key": "code-review", "name": "Code Review", "category": "Methodologies" },
+    { "key": "pair-programming", "name": "Pair Programming", "category": "Methodologies" },
+    { "key": "feature-flags", "name": "Feature Flags", "category": "Methodologies" },
+    { "key": "semantic-versioning", "name": "Semantic Versioning", "category": "Methodologies" },
+    { "key": "documentation", "name": "Documentation", "category": "Methodologies" }
+  ],
+  "profile": {
+    "firstName": "Carlos",
+    "lastName": "Tangarife",
+    "headline": "Senior Software Engineer & Architect | Full Stack | .NET, Angular, React, Node.js | AWS & Azure | Clean Architecture & DDD",
+    "summary": "Senior Software Engineer & Architect helping US tech companies scale with resilient, high-performance microservices. 10+ years building .NET, Angular, React & Go platforms on Azure / AWS. Led multi-country dev teams & large-scale refactors from monoliths to event-driven systems. Passionate about DDD, clean architecture & mentoring engineers. Currently advising US startups via my LLC on optimizing cloud costs, modernizing legacy apps, and delivering robust APIs.",
+    "email": "cjt860826@gmail.com",
+    "location": "Manizales, Caldas, Colombia",
+    "linkedIn": "https://www.linkedin.com/in/carlos-tangarife",
+    "gitHub": "https://github.com/carlosTangarife",
+    "website": "https://carlostangarife.com",
+    "yearsOfExperience": 10,
+    "currentRole": "Senior Software Engineer",
+    "profilePicture": null,
+    "experiences": [
+      {
+        "companyKey": "sombra",
+        "title": "Senior Software Engineer",
+        "startDate": "2024-11-01",
+        "current": true,
+        "endDate": null,
+        "employmentType": "Full-time",
+        "summary": "Leading modernization initiatives for a legacy camp-management platform with complex role-based permissions and feature-flag configurations, working remotely for a US company.",
+        "businessDomain": "Camp Management SaaS",
+        "methodology": "Agile (Scrum)",
+        "skills": [
+          { "skillKey": "react", "level": "Expert", "years": 8 },
+          { "skillKey": "typescript", "level": "Expert", "years": 10 },
+          { "skillKey": "vite", "level": "Advanced", "years": 2 },
+          { "skillKey": "chakra-ui", "level": "Advanced", "years": 2 },
+          { "skillKey": "dotnet-core", "level": "Expert", "years": 9 },
+          { "skillKey": "clean-architecture", "level": "Advanced", "years": 6 },
+          { "skillKey": "cursor", "level": "Expert", "years": 2 },
+          { "skillKey": "automated-workflows", "level": "Advanced", "years": 2 },
+          { "skillKey": "vitest", "level": "Advanced", "years": 2 },
+          { "skillKey": "design-patterns", "level": "Advanced", "years": 8 }
+        ],
+        "projects": [
+          {
+            "name": "CampMinder Platform",
+            "description": "Modernization of a legacy camp-management platform serving diverse subscriptions with complex role-based permissions and feature-flag configurations.",
+            "status": "In Progress",
+            "responsibilities": [
+              { "description": "Developed and maintained scalable web applications using React, TypeScript, and Vite.", "order": 0, "category": "Engineering" },
+              { "description": "Implemented unit testing with Vitest and integrated Bugsnag for error monitoring.", "order": 1, "category": "Quality" },
+              { "description": "Collaborated on software design patterns and legacy system migrations.", "order": 2, "category": "Architecture" }
+            ],
+            "achievements": [
+              { "title": "Reduced technical debt by 30%", "description": "Design-pattern work and legacy migrations lowered technical debt.", "metrics": "30% reduction in technical debt" },
+              { "title": "Reduced legacy .NET projects from 160 to 85", "description": "Systematic refactoring consolidated the .NET project footprint.", "metrics": "~47% reduction" },
+              { "title": "Architected the Communication Hub CMS", "description": "Multi-channel messaging platform delivered via Twilio." },
+              { "title": "Increased delivery speed by 40% through AI adoption", "description": "Pioneered an AI adoption initiative across the team.", "metrics": "40% faster delivery" },
+              { "title": "Built an internal package ecosystem with Turborepo", "description": "Enabled code reuse across 10+ applications." }
+            ],
+            "technologies": [
+              { "techKey": "react", "role": "Primary frontend" },
+              { "techKey": "typescript", "role": "Primary language" },
+              { "techKey": "vite", "role": "Build tooling" },
+              { "techKey": "chakra-ui", "role": "UI library" },
+              { "techKey": "dotnet-8", "role": "Backend" },
+              { "techKey": "azure-devops", "role": "CI/CD" },
+              { "techKey": "docker", "role": "Containerization" },
+              { "techKey": "vitest", "role": "Testing" },
+              { "techKey": "bugsnag", "role": "Error monitoring" },
+              { "techKey": "turborepo", "role": "Monorepo tooling" },
+              { "techKey": "twilio", "role": "Messaging" },
+              { "techKey": "cursor", "role": "AI-assisted development" }
+            ]
+          }
+        ]
+      },
+      {
+        "companyKey": "avenue-code",
+        "title": "Senior Full Stack Developer",
+        "startDate": "2022-04-01",
+        "current": false,
+        "endDate": "2024-11-01",
+        "employmentType": "Full-time",
+        "summary": "Developed mission-critical mobile and web applications for a nationwide gym chain serving 3+ million active users, working remotely for a US company.",
+        "businessDomain": "Fitness / Gym Management",
+        "methodology": "Agile (Scrum)",
+        "skills": [
+          { "skillKey": "angular", "level": "Expert", "years": 8 },
+          { "skillKey": "ionic", "level": "Advanced", "years": 3 },
+          { "skillKey": "nodejs", "level": "Expert", "years": 6 },
+          { "skillKey": "aws-lambda", "level": "Expert", "years": 3 },
+          { "skillKey": "dynamodb", "level": "Advanced", "years": 3 },
+          { "skillKey": "s3", "level": "Advanced", "years": 3 },
+          { "skillKey": "cognito", "level": "Proficient", "years": 2 },
+          { "skillKey": "typescript", "level": "Expert", "years": 10 },
+          { "skillKey": "serverless", "level": "Advanced", "years": 3 },
+          { "skillKey": "playwright", "level": "Advanced", "years": 3 },
+          { "skillKey": "e2e-testing", "level": "Advanced", "years": 4 }
+        ],
+        "projects": [
+          {
+            "name": "BlinkFitness USA",
+            "description": "Mobile and web applications for a U.S.-based fitness chain: memberships, training, and real-time facility tracking.",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Refactored code to optimize performance and scalability.", "order": 0, "category": "Engineering" },
+              { "description": "Implemented design patterns and best practices to improve code modularity and quality.", "order": 1, "category": "Architecture" },
+              { "description": "Converted complex business requirements into maintainable and reusable code.", "order": 2, "category": "Engineering" },
+              { "description": "Conducted unit and integration testing with Selenium and Playwright.", "order": 3, "category": "Quality" },
+              { "description": "Integrated new features using AWS services such as DynamoDB, Lambda, and S3.", "order": 4, "category": "Cloud" },
+              { "description": "Mentored junior developers to ensure high-quality code standards.", "order": 5, "category": "Leadership" },
+              { "description": "Communicated technical updates in English to global teams.", "order": 6, "category": "Communication" }
+            ],
+            "achievements": [
+              { "title": "Reduced AWS Lambda functions from 200 to 60", "description": "Consolidated serverless functions while improving performance.", "metrics": "~70% reduction" },
+              { "title": "Built the Crowd Tracker real-time gym occupancy feature", "description": "Real-time facility occupancy monitoring." },
+              { "title": "Architected a dual-CMS platform (WordPress + Contentful)", "description": "Dynamic content delivery across two content systems." },
+              { "title": "Achieved 85%+ automated test coverage", "description": "Comprehensive test automation across the codebase.", "metrics": "85%+ coverage" },
+              { "title": "Served 3M+ active users", "description": "Applications scaled to millions of active users.", "metrics": "3M+ active users" }
+            ],
+            "technologies": [
+              { "techKey": "angular", "role": "Frontend" },
+              { "techKey": "ionic", "role": "Mobile" },
+              { "techKey": "nodejs", "role": "Backend" },
+              { "techKey": "aws-lambda", "role": "Serverless compute" },
+              { "techKey": "aws-dynamodb", "role": "Datastore" },
+              { "techKey": "aws-s3", "role": "Object storage" },
+              { "techKey": "aws-cognito", "role": "Authentication" },
+              { "techKey": "typescript", "role": "Language" },
+              { "techKey": "serverless", "role": "Deployment framework" },
+              { "techKey": "selenium", "role": "Testing" },
+              { "techKey": "playwright", "role": "Testing" },
+              { "techKey": "contentful", "role": "Headless CMS" },
+              { "techKey": "wordpress", "role": "CMS" }
+            ]
+          }
+        ]
+      },
+      {
+        "companyKey": "grupo-ditech",
+        "title": "Senior .NET Consultant",
+        "startDate": "2021-05-01",
+        "current": false,
+        "endDate": "2022-05-01",
+        "employmentType": "Full-time",
+        "summary": "Senior .NET consultant delivering logistics software for Grupo Sese, a global logistics provider, working remotely through a Spanish consultancy.",
+        "businessDomain": "Logistics",
+        "methodology": "Agile (Scrum)",
+        "skills": [
+          { "skillKey": "dotnet-core", "level": "Expert", "years": 9 },
+          { "skillKey": "csharp", "level": "Expert", "years": 9 },
+          { "skillKey": "mvc", "level": "Advanced", "years": 5 },
+          { "skillKey": "microservices", "level": "Advanced", "years": 4 },
+          { "skillKey": "design-patterns", "level": "Advanced", "years": 8 },
+          { "skillKey": "dependency-injection", "level": "Advanced", "years": 6 },
+          { "skillKey": "specflow", "level": "Proficient", "years": 2 },
+          { "skillKey": "playwright", "level": "Advanced", "years": 3 },
+          { "skillKey": "sql-server", "level": "Advanced", "years": 6 },
+          { "skillKey": "gherkin", "level": "Advanced", "years": 3 }
+        ],
+        "projects": [
+          {
+            "name": "Grupo Sese",
+            "description": "Logistics platform for Grupo Sese, a global provider of advanced logistics solutions and services.",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Led code refactoring initiatives to improve system performance and maintainability.", "order": 0, "category": "Engineering" },
+              { "description": "Implemented design patterns to increase code reusability and best-practice adherence.", "order": 1, "category": "Architecture" },
+              { "description": "Transformed complex business rules into robust and scalable code solutions.", "order": 2, "category": "Engineering" },
+              { "description": "Ensured high code quality through unit and integration testing with Selenium and Playwright.", "order": 3, "category": "Quality" },
+              { "description": "Conducted technical training on Gherkin for writing user stories and acceptance criteria.", "order": 4, "category": "Leadership" },
+              { "description": "Participated in the full software development lifecycle, from requirements gathering to deployment.", "order": 5, "category": "Delivery" },
+              { "description": "Played a key role in transitioning from a monolithic architecture to a modular, testable codebase using dependency injection and mocking.", "order": 6, "category": "Architecture" }
+            ],
+            "achievements": [
+              { "title": "Migrated from monolithic to modular, testable architecture", "description": "Applied dependency injection and mocking to improve testability and maintainability." }
+            ],
+            "technologies": [
+              { "techKey": "dotnet-core", "role": "Backend" },
+              { "techKey": "csharp", "role": "Language" },
+              { "techKey": "mvc", "role": "Web framework" },
+              { "techKey": "linq", "role": "Data access" },
+              { "techKey": "hangfire", "role": "Background jobs" },
+              { "techKey": "kendo-ui", "role": "Frontend components" },
+              { "techKey": "sql-server", "role": "Database" },
+              { "techKey": "azure-devops", "role": "CI/CD" },
+              { "techKey": "selenium", "role": "Testing" },
+              { "techKey": "playwright", "role": "Testing" },
+              { "techKey": "specflow", "role": "BDD testing" },
+              { "techKey": "gherkin", "role": "Acceptance criteria" }
+            ]
+          }
+        ]
+      },
+      {
+        "companyKey": "ceiba-software",
+        "title": ".NET Architect",
+        "startDate": "2019-04-01",
+        "current": false,
+        "endDate": "2021-05-01",
+        "employmentType": "Full-time",
+        "summary": "Client-facing technical leader for large-scale enterprise projects: led front-end architecture standardization, mentored teams on Angular/TypeScript, and established enterprise architectural principles (DI, IoC, SOLID).",
+        "businessDomain": "Enterprise Software",
+        "methodology": "Agile (Scrum)",
+        "skills": [
+          { "skillKey": "angular", "level": "Expert", "years": 8 },
+          { "skillKey": "typescript", "level": "Expert", "years": 10 },
+          { "skillKey": "dotnet-core", "level": "Expert", "years": 9 },
+          { "skillKey": "nestjs", "level": "Advanced", "years": 3 },
+          { "skillKey": "typeorm", "level": "Advanced", "years": 3 },
+          { "skillKey": "clean-architecture", "level": "Advanced", "years": 6 },
+          { "skillKey": "web-components", "level": "Advanced", "years": 3 },
+          { "skillKey": "signalr", "level": "Proficient", "years": 2 },
+          { "skillKey": "azure-devops", "level": "Advanced", "years": 5 },
+          { "skillKey": "microservices", "level": "Advanced", "years": 4 },
+          { "skillKey": "solid", "level": "Advanced", "years": 6 }
+        ],
+        "projects": [
+          {
+            "name": "Renting Colombia",
+            "description": "Vehicle-leasing provider (Bancolombia Group subsidiary): a unified ecosystem of 15 interconnected Angular applications.",
+            "startDate": "2019-04-01",
+            "endDate": "2020-12-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Set up and configured Azure DevOps for full lifecycle management (user stories, repositories, CI/CD) and standardized best practices across the Renting projects.", "order": 0, "category": "DevOps" },
+              { "description": "Led a standardization effort creating a shared Angular library with Material Design centralizing rendering logic and permissions.", "order": 1, "category": "Architecture" },
+              { "description": "Redesigned cross-application authentication with Azure AD B2C and MSAL for unified login across all 15 applications.", "order": 2, "category": "Security" }
+            ],
+            "achievements": [
+              { "title": "Improved performance by 80% for pages with 20,000+ elements", "description": "Implemented infinite scrolling, lazy loading, and OnPush change detection.", "metrics": "80% performance improvement" },
+              { "title": "Reduced development time by 50% via a shared component library", "description": "The shared library became reference architecture within Ceiba.", "metrics": "50% less development time" }
+            ],
+            "technologies": [
+              { "techKey": "angular", "role": "Frontend" },
+              { "techKey": "typescript", "role": "Language" },
+              { "techKey": "dotnet-core", "role": "Backend" },
+              { "techKey": "azure-ad-b2c", "role": "Identity" },
+              { "techKey": "msal", "role": "Authentication library" },
+              { "techKey": "signalr", "role": "Real-time" },
+              { "techKey": "microservices", "role": "Architecture" },
+              { "techKey": "azure-devops", "role": "CI/CD" },
+              { "techKey": "redis", "role": "Caching" },
+              { "techKey": "app-insights", "role": "Observability" },
+              { "techKey": "blob-storage", "role": "Storage" },
+              { "techKey": "docuware", "role": "Document management" },
+              { "techKey": "bootstrap", "role": "UI" },
+              { "techKey": "materialize", "role": "UI" }
+            ]
+          },
+          {
+            "name": "Venndelo",
+            "description": "Web marketplace for product sales and supplier distribution, replacing legacy PHP systems.",
+            "startDate": "2020-01-01",
+            "endDate": "2021-05-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Combined legacy AngularJS with a Vue.js frontend built entirely with Web Components, mastering Webpack at a native level.", "order": 0, "category": "Frontend" },
+              { "description": "Established a NestJS backend with Clean Architecture and TypeORM.", "order": 1, "category": "Backend" },
+              { "description": "Implemented automated E2E testing with Gherkin, establishing shared understanding across developers, QA, and business.", "order": 2, "category": "Quality" },
+              { "description": "Packaged every UI element as a reusable Web Component for seamless legacy-system embedding.", "order": 3, "category": "Frontend" }
+            ],
+            "achievements": [
+              { "title": "Improved backend performance and stability with NestJS and Clean Architecture", "description": "The NestJS + TypeORM backend drastically improved performance and stability." }
+            ],
+            "technologies": [
+              { "techKey": "webpack", "role": "Build tooling" },
+              { "techKey": "vue", "role": "Frontend" },
+              { "techKey": "web-components", "role": "UI packaging" },
+              { "techKey": "nestjs", "role": "Backend" },
+              { "techKey": "typeorm", "role": "ORM" },
+              { "techKey": "postgresql", "role": "Database" },
+              { "techKey": "storybook", "role": "Component catalog" },
+              { "techKey": "angularjs", "role": "Legacy frontend" }
+            ]
+          }
+        ]
+      },
+      {
+        "companyKey": "xpertgroup-sas",
+        "title": "Developer & Analyst",
+        "startDate": "2018-05-01",
+        "current": false,
+        "endDate": "2019-02-01",
+        "employmentType": "Full-time",
+        "summary": "Built financial-sector software: a parametrization/reconciliation module for Confiar and a dynamic credit-scoring platform for CFA; led DevOps automation from the ground up.",
+        "businessDomain": "Financial Services",
+        "methodology": "Agile (Scrum)",
+        "skills": [
+          { "skillKey": "angular", "level": "Expert", "years": 6 },
+          { "skillKey": "csharp", "level": "Advanced", "years": 6 },
+          { "skillKey": "dotnet-core", "level": "Advanced", "years": 5 },
+          { "skillKey": "jenkins", "level": "Advanced", "years": 2 },
+          { "skillKey": "sonarqube", "level": "Advanced", "years": 2 },
+          { "skillKey": "cicd", "level": "Advanced", "years": 4 },
+          { "skillKey": "agile-scrum", "level": "Advanced", "years": 6 },
+          { "skillKey": "sql-server", "level": "Advanced", "years": 5 }
+        ],
+        "projects": [
+          {
+            "name": "Confiar",
+            "description": "Parametrization and reconciliation module for the financial system of Confiar, a financial cooperative.",
+            "startDate": "2018-05-01",
+            "endDate": "2018-08-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Analyzed and developed the parametrization and reconciliation module for the financial system.", "order": 0, "category": "Engineering" },
+              { "description": "Designed a modular information system supporting accounting management, portfolio handling, and reconciliations.", "order": 1, "category": "Architecture" }
+            ],
+            "achievements": [],
+            "technologies": [
+              { "techKey": "angular", "role": "Frontend" },
+              { "techKey": "react-native", "role": "Mobile" },
+              { "techKey": "bootstrap", "role": "UI" },
+              { "techKey": "sql-server", "role": "Database" },
+              { "techKey": "sonarqube", "role": "Code quality" },
+              { "techKey": "jenkins", "role": "CI/CD" },
+              { "techKey": "nunit", "role": "Testing" },
+              { "techKey": "csharp", "role": "Language" }
+            ]
+          },
+          {
+            "name": "CFA",
+            "description": "Dynamic credit-scoring platform for CFA (Financial Cooperative of Antioquia) to create and evaluate customer score records with runtime-configurable variables and formulas.",
+            "startDate": "2018-08-01",
+            "endDate": "2019-01-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Analyzed and developed a web application to create and evaluate customer score records dynamically.", "order": 0, "category": "Engineering" },
+              { "description": "Promoted Agile and Scrum practices, transforming a documentation-driven process into incremental development cycles.", "order": 1, "category": "Process" },
+              { "description": "Established a DevOps automation framework with Jenkins and SonarQube.", "order": 2, "category": "DevOps" }
+            ],
+            "achievements": [
+              { "title": "Designed a configurable scoring engine", "description": "Stakeholders could define variables and formulas without developer intervention." },
+              { "title": "Achieved 95%+ code coverage and reduced bug rate by 70%", "description": "Continuous quality analysis via SonarQube and CI/CD.", "metrics": "95%+ coverage, 70% fewer bugs" }
+            ],
+            "technologies": [
+              { "techKey": "angular", "role": "Frontend" },
+              { "techKey": "csharp", "role": "Language" },
+              { "techKey": "dotnet-core", "role": "Backend" },
+              { "techKey": "bootstrap", "role": "UI" },
+              { "techKey": "jenkins", "role": "CI/CD" },
+              { "techKey": "sonarqube", "role": "Code quality" },
+              { "techKey": "nunit", "role": "Testing" },
+              { "techKey": "sql-server", "role": "Database" },
+              { "techKey": "easychart", "role": "Charting" }
+            ]
+          }
+        ]
+      },
+      {
+        "companyKey": "newshore",
+        "title": "Software Engineer",
+        "startDate": "2017-02-01",
+        "current": false,
+        "endDate": "2018-05-01",
+        "employmentType": "Full-time",
+        "summary": "Built highly configurable flight-booking platforms for European and Asian low-cost airlines with dynamic pricing and business rules.",
+        "businessDomain": "Airline / Travel",
+        "methodology": "Agile (Scrum)",
+        "skills": [
+          { "skillKey": "angular", "level": "Advanced", "years": 5 },
+          { "skillKey": "csharp", "level": "Advanced", "years": 5 },
+          { "skillKey": "clean-architecture", "level": "Proficient", "years": 2 },
+          { "skillKey": "solid", "level": "Proficient", "years": 2 },
+          { "skillKey": "agile-scrum", "level": "Advanced", "years": 5 },
+          { "skillKey": "git", "level": "Advanced", "years": 6 }
+        ],
+        "projects": [
+          {
+            "name": "Volotea",
+            "description": "Homepage revamp for Volotea, a Spanish low-cost airline.",
+            "startDate": "2017-06-01",
+            "endDate": "2017-08-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Member of the team responsible for revamping the airline's homepage.", "order": 0, "category": "Frontend" },
+              { "description": "Integrated a client-provided API to display the most popular tourist destinations based on flight routes.", "order": 1, "category": "Integration" }
+            ],
+            "achievements": [],
+            "technologies": [
+              { "techKey": "angular", "role": "Frontend" },
+              { "techKey": "javascript", "role": "Language" },
+              { "techKey": "html", "role": "Markup" },
+              { "techKey": "css", "role": "Styling" }
+            ]
+          },
+          {
+            "name": "Vueling",
+            "description": "New homepage for Vueling Airlines (IAG Group), fully customizable through the Umbraco CMS, with a dynamic flight-search module.",
+            "startDate": "2017-08-01",
+            "endDate": "2018-02-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Developed a new homepage fully customizable through the Umbraco CMS.", "order": 0, "category": "Frontend" },
+              { "description": "Built a dynamic flight-search module as the core component of the project.", "order": 1, "category": "Engineering" }
+            ],
+            "achievements": [],
+            "technologies": [
+              { "techKey": "angular", "role": "Frontend" },
+              { "techKey": "umbraco", "role": "CMS" },
+              { "techKey": "html", "role": "Markup" },
+              { "techKey": "css", "role": "Styling" }
+            ]
+          },
+          {
+            "name": "HK Express",
+            "description": "Comprehensive Internet Booking Engine (IBE) for HK Express, a Hong Kong-based airline.",
+            "startDate": "2018-02-01",
+            "endDate": "2018-05-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Front-end developer building a comprehensive Internet Booking Engine (IBE).", "order": 0, "category": "Frontend" },
+              { "description": "Developed and optimized the complete user flow: flight search, extra-services selection, check-in, payment, and booking confirmation.", "order": 1, "category": "Engineering" }
+            ],
+            "achievements": [],
+            "technologies": [
+              { "techKey": "angular", "role": "Frontend" },
+              { "techKey": "html", "role": "Markup" },
+              { "techKey": "css", "role": "Styling" },
+              { "techKey": "javascript", "role": "Language" },
+              { "techKey": "dotnet-framework", "role": "Backend" },
+              { "techKey": "csharp", "role": "Language" }
+            ]
+          }
+        ]
+      },
+      {
+        "companyKey": "datasoft",
+        "title": "Database Administrator & PL/SQL Developer",
+        "startDate": "2014-03-01",
+        "current": false,
+        "endDate": "2016-12-01",
+        "employmentType": "Full-time",
+        "summary": "Administered Oracle databases and developed PL/SQL for Colombian government transportation systems (SISCAR); promoted to DBA within three months.",
+        "businessDomain": "Government / Transportation",
+        "skills": [
+          { "skillKey": "oracle", "level": "Advanced", "years": 2 },
+          { "skillKey": "plsql", "level": "Advanced", "years": 2 },
+          { "skillKey": "query-optimization", "level": "Advanced", "years": 2 },
+          { "skillKey": "sql-server", "level": "Proficient", "years": 2 },
+          { "skillKey": "indexing", "level": "Proficient", "years": 2 }
+        ],
+        "projects": [
+          {
+            "name": "SISCAR Traffic Management System",
+            "description": "Government platform managing vehicle registration, traffic procedures, and transportation operations for the Department of Caldas.",
+            "startDate": "2015-08-01",
+            "endDate": "2016-02-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Administered and maintained Oracle databases supporting high-volume transactional workloads.", "order": 0, "category": "Database" },
+              { "description": "Monitored database health, availability, performance, and data integrity.", "order": 1, "category": "Operations" },
+              { "description": "Executed backup, recovery, maintenance, and performance tuning.", "order": 2, "category": "Operations" },
+              { "description": "Optimized SQL execution plans to improve system responsiveness.", "order": 3, "category": "Performance" },
+              { "description": "Collaborated with software engineers to support deployments and troubleshoot production issues.", "order": 4, "category": "Collaboration" }
+            ],
+            "achievements": [
+              { "title": "Optimized a critical query from 2 days to 2 hours", "description": "Strategic query optimization dramatically cut execution time.", "metrics": "96% improvement" },
+              { "title": "Implemented an automated backup strategy with Google Drive API integration", "description": "Automated off-site backups for disaster resilience." },
+              { "title": "Performed a full disaster-recovery simulation", "description": "Validated recovery procedures end to end." }
+            ],
+            "technologies": [
+              { "techKey": "oracle", "role": "Database" },
+              { "techKey": "postgresql", "role": "Database" },
+              { "techKey": "sql-server", "role": "Database" },
+              { "techKey": "plsql", "role": "Procedural SQL" },
+              { "techKey": "php", "role": "Application layer" }
+            ]
+          },
+          {
+            "name": "SISCAR Vehicle Depreciation Platform",
+            "description": "Nationwide platform for the Colombian Ministry of Transport calculating vehicle depreciation by manufacturer, model, year, and government regulations, supporting the national vehicle registry and taxation processes.",
+            "startDate": "2016-03-01",
+            "endDate": "2016-12-01",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Developed Oracle PL/SQL packages, stored procedures, functions, triggers, and complex SQL queries.", "order": 0, "category": "Database" },
+              { "description": "Implemented business rules for vehicle valuation and depreciation.", "order": 1, "category": "Engineering" },
+              { "description": "Optimized SQL and PL/SQL performance.", "order": 2, "category": "Performance" },
+              { "description": "Worked with large-scale national vehicle registry datasets.", "order": 3, "category": "Data" },
+              { "description": "Collaborated with analysts and government stakeholders to translate regulatory requirements into scalable solutions.", "order": 4, "category": "Collaboration" },
+              { "description": "Supported production releases, bug fixes, and system enhancements.", "order": 5, "category": "Operations" }
+            ],
+            "achievements": [],
+            "technologies": [
+              { "techKey": "oracle", "role": "Database" },
+              { "techKey": "plsql", "role": "Procedural SQL" }
+            ]
+          }
+        ]
+      }
+    ],
+    "certifications": [
+      { "name": "Curso de React.js con Vite.js y TailwindCSS", "provider": null, "credentialUrl": null, "issueDate": null, "expirationDate": null },
+      { "name": "Curso de React.js: Navegación con React Router", "provider": null, "credentialUrl": null, "issueDate": null, "expirationDate": null },
+      { "name": "Curso de Frontend Developer", "provider": null, "credentialUrl": null, "issueDate": null, "expirationDate": null },
+      { "name": "Curso de React Router y Redux", "provider": null, "credentialUrl": null, "issueDate": null, "expirationDate": null },
+      { "name": "Node.js Fundamentals Course", "provider": null, "credentialUrl": null, "issueDate": null, "expirationDate": null }
+    ],
+    "educations": [
+      {
+        "institution": "Universidad de Manizales",
+        "degree": "Systems and Telecommunications Engineering",
+        "startDate": "2015-01-01",
+        "endDate": "2019-12-01",
+        "description": null
+      },
+      {
+        "institution": "Universidad de Caldas",
+        "degree": "Technology in Computer Systems",
+        "startDate": "2012-01-01",
+        "endDate": "2015-12-01",
+        "description": null
+      }
+    ],
+    "languages": [
+      { "name": "Spanish", "level": "Native" },
+      { "name": "English", "level": "B2" }
+    ],
+    "articles": [],
+    "talks": []
+  }
+}

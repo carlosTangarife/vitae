@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Vitae.Ingestion</RootNamespace>
+    <!--
+      Enables `dotnet user-secrets` for local development so the Career
+      connection string is supplied without ever being committed. The base
+      appsettings.json stays free of sensitive values (docs/conventions.md §6).
+    -->
+    <UserSecretsId>b6f4e2a1-9c3d-4e78-a5b2-1f0c8d7e6a94</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Generic Host (Host.CreateApplicationBuilder) plus configuration,
+      user-secrets, options, DI, and logging. Pinned to the same 10.0.10 patch
+      line as the EF Core packages referenced transitively through
+      Vitae.Career.Infrastructure so the whole Microsoft.Extensions.* graph
+      resolves to one consistent build.
+    -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Infrastructure carries CareerDbContext, the ingestion service, and the
+      canonical dataset reader; Application + Domain flow in transitively
+      (Infrastructure -> Application -> Domain), so this single reference is all
+      the CLI needs. The Career boundary is unaffected: NetArchTest only
+      constrains the Domain project, which this executable never violates.
+    -->
+    <ProjectReference Include="..\Vitae.Career.Infrastructure\Vitae.Career.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!--
+      Committed canonical career dataset (backend/data/career-data.json) linked
+      into the CLI output as Data/career-data.json so the default source path
+      resolves regardless of the current working directory.
+    -->
+    <None Include="..\..\data\career-data.json" Link="Data\career-data.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

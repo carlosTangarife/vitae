@@ -14,19 +14,19 @@ public sealed class Project
     public Guid Id { get; }
     public Experience Experience { get; }
     public string Name { get; }
-    public string? Description { get; }
-    public string? BusinessProblem { get; }
-    public string? Solution { get; }
+    public string? Description { get; private set; }
+    public string? BusinessProblem { get; private set; }
+    public string? Solution { get; private set; }
 
     /// <summary>Free-text field — design.md decision #3 (not a lookup entity).</summary>
-    public string? Architecture { get; }
+    public string? Architecture { get; private set; }
 
-    public string? BusinessImpact { get; }
-    public DateOnly? StartDate { get; }
-    public DateOnly? EndDate { get; }
-    public string? Repository { get; }
-    public string? Demo { get; }
-    public string? Status { get; }
+    public string? BusinessImpact { get; private set; }
+    public DateOnly? StartDate { get; private set; }
+    public DateOnly? EndDate { get; private set; }
+    public string? Repository { get; private set; }
+    public string? Demo { get; private set; }
+    public string? Status { get; private set; }
 
     public IReadOnlyList<Responsibility> Responsibilities => _responsibilities;
     public IReadOnlyList<Achievement> Achievements => _achievements;
@@ -110,6 +110,35 @@ public sealed class Project
 
         experience.AddProject(project);
         return project;
+    }
+
+    /// <summary>
+    /// Updates the mutable fields in place. The natural key
+    /// (Experience + Name) is never changed here. Additive support for
+    /// idempotent ingestion re-runs.
+    /// </summary>
+    public void UpdateDetails(
+        string? description,
+        string? businessProblem,
+        string? solution,
+        string? architecture,
+        string? businessImpact,
+        DateOnly? startDate,
+        DateOnly? endDate,
+        string? repository,
+        string? demo,
+        string? status)
+    {
+        Description = description;
+        BusinessProblem = businessProblem;
+        Solution = solution;
+        Architecture = architecture;
+        BusinessImpact = businessImpact;
+        StartDate = startDate;
+        EndDate = endDate;
+        Repository = repository;
+        Demo = demo;
+        Status = status;
     }
 
     internal void AddResponsibility(Responsibility responsibility)
