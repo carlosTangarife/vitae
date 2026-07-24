@@ -619,7 +619,7 @@
         "title": "Database Administrator & PL/SQL Developer",
         "startDate": "2014-03-01",
         "current": false,
-        "endDate": "2016-03-01",
+        "endDate": "2016-12-01",
         "employmentType": "Full-time",
         "summary": "Administered Oracle databases and developed PL/SQL for Colombian government transportation systems (SISCAR); promoted to DBA within three months.",
         "businessDomain": "Government / Transportation",
@@ -651,6 +651,8 @@
             ],
             "technologies": [
               { "techKey": "oracle", "role": "Database" },
+              { "techKey": "postgresql", "role": "Database" },
+              { "techKey": "sql-server", "role": "Database" },
               { "techKey": "plsql", "role": "Procedural SQL" },
               { "techKey": "php", "role": "Application layer" }
             ]

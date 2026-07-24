@@ -60,7 +60,7 @@ public sealed class RealDatasetIngestionTests(PostgresContainerFixture fixture) 
         Assert.Equal(12, sourceProjects);
         Assert.Equal(46, sourceResponsibilities);
         Assert.Equal(19, sourceAchievements);
-        Assert.Equal(95, sourceProjectTechnologies);
+        Assert.Equal(97, sourceProjectTechnologies);
         Assert.Equal(61, sourceExperienceSkills);
         Assert.Equal(5, sourceCertifications);
         Assert.Equal(2, sourceEducations);
