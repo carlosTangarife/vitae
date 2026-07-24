@@ -1,0 +1,70 @@
+# Tasks: Career Context Foundation
+
+## Review Workload Forecast
+
+| Field | Value |
+|---|---|
+| Estimated changed lines | High |
+| 400-line budget risk | High |
+| Chained PRs recommended | Yes |
+| Suggested split | PR1→PR2→PR3→PR4→PR5→PR6 |
+| Delivery strategy | ask-on-risk |
+| Chain strategy | stacked-to-main |
+
+Decision needed before apply: No — resolved to stacked-to-main.
+Chained PRs recommended: Yes
+Chain strategy: stacked-to-main
+400-line budget risk: High
+
+### Suggested Work Units
+
+| Unit | Goal | PR | Focused test | Harness | Rollback |
+|---|---|---|---|---|---|
+| 1 | Scaffold+Domain+Schema | PR1 | `dotnet test Domain.Tests` | Testcontainers PG | Revert `backend/**` |
+| 2 | Ingestion | PR2 | `dotnet test --filter Ingestion` | Testcontainers PG+CLI | Revert ingestion cmd |
+| 3 | Read API | PR3 | `dotnet test --filter Profile` | Kestrel+Testcontainers | Revert `Vitae.Api` |
+| 4 | SSR Page | PR4 | `ng test profile` | `ng serve ssr` | Revert profile feature |
+| 5 | SEO | PR5 | `playwright test seo` | Playwright+ssr | Revert SEO services |
+| 6 | Infra | PR6 | N/A(no-unit-test) | `docker build` | Tear down stack |
+
+## Phase 1: Scaffolding
+
+- [x] 1.1 Scaffold `Vitae.sln` + 4 projects (Microsoft Learn MCP, .NET 10). — PR1 batch 1, done.
+- [x] 1.2 Scaffold `backend/tests/` (xUnit+Testcontainers): Domain/Application/Architecture/Api.Integration. — PR1 batch 1, done (Testcontainers wiring itself is batch 2, per suggested-work-units table).
+- [x] 1.3 RED→GREEN: NetArchTest — Domain excludes Embedding/Vector/Conversation/KnowledgeNode/pgvector. — PR1 batch 1, done. RED proven empirically for both checks (namespace-dependency + type-name) before landing the GREEN baseline; see `CareerDomainBoundaryTests.cs` remarks.
+- [ ] 1.4 Scaffold Angular 21 SSR workspace (standalone/signals) + unit/Playwright-e2e (`npx @angular/cli mcp`). — Deferred to PR4 per batch scope.
+- [ ] 1.5 Verify both test runners green — resolves null `test_command`. — .NET half done this batch (`dotnet build`/`dotnet test` green on `Vitae.sln`); Angular half pending 1.4/PR4.
+
+## Phase 2: Domain + Schema
+
+- [x] 2.1 RED: invariants — required-fields, temporal-rules, FK-refs, orphan/duplicate rejected, zero-optional, `EmbeddingStatus` boundary. — PR1 batch 2a, done. 7 test classes / 30 tests, one per spec Requirement; confirmed compile-fail (CS0246) before any production type existed.
+- [x] 2.2 GREEN: implement domain model (`PersonalProfile`…`Document`); re-run NetArchTest. — PR1 batch 2a, done. All 15 entities + `DocumentEmbeddingStatus` enum + shared `Guard`/`DomainValidationException` in `Vitae.Career.Domain`; zero outward project/package references preserved. NetArchTest (`Vitae.Architecture.Tests`) re-run GREEN against the real domain types.
+- [x] 2.3 RED (Testcontainers): round-trip; FK-integrity; duplicate-join; not-null/temporal; empty-schema; migration-replay. — PR1 batch 2b, done. 8 test classes / 16 tests, one per spec Requirement scenario, against a real `postgres:17-alpine` Testcontainers instance.
+- [x] 2.4 GREEN: EF-Core `DbContext`+migrations — FK + unique/check constraints. — PR1 batch 2b, done. `CareerDbContext` + 16 `IEntityTypeConfiguration<>` classes in `Vitae.Career.Infrastructure/Persistence`; `InitialCreate` migration generated via `dotnet ef migrations add` (Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3, Microsoft.EntityFrameworkCore.Design 10.0.10). Required a minimal, additive fix to `Vitae.Career.Domain` (private parameterless ctors on `Experience`/`Project`/`Responsibility`/`Achievement` — EF Core cannot bind a constructor parameter to a navigation property; confirmed empirically via `dotnet ef migrations add` RED before the fix).
+- [x] 2.5 GREEN: empty-collection verified; schema-inspection (no pgvector/AI). — PR1 batch 2b, done. `EmptyStateQueryabilityTests` + `NoAiContextSchemaObjectsTests`, both green against the real migrated schema.
+
+## Phase 3: Ingestion
+
+- [ ] 3.1 RED: full/absent-optional coverage; parent-before-child; idempotent-re-run; invalid/temporal reported-skipped; optional-field-tolerance; completeness.
+- [ ] 3.2 GREEN: ingestion command — parent-before-child, upsert-by-natural-key, error collection.
+- [ ] 3.3 GREEN: run against real data; verify counts + no out-of-scope entities.
+
+## Phase 4: Read API
+
+- [ ] 4.1 RED: full/partial retrieval; OpenAPI; read-only; not-found; `Order` sort; Career-boundary.
+- [ ] 4.2 GREEN: `GET /api/profile` use case+DTO; wire-OpenAPI; 404; apply-sort.
+- [ ] 4.3 GREEN: generate Angular TS client from OpenAPI doc.
+
+## Phase 5: SSR + SEO
+
+- [ ] 5.1 RED: full-section-rendering + empty-collection-state; API error/timeout resilience.
+- [ ] 5.2 GREEN: profile-feature + empty-state components; resolver error/timeout fallback.
+- [ ] 5.3 RED: Meta/Title, JSON-LD (Person/ProfilePage), canonical-once, sitemap/robots; crawler-parity, hydration, deep-link (Playwright).
+- [ ] 5.4 GREEN: Meta/Title+JSON-LD+canonical services; sitemap/robots routes.
+- [ ] 5.5 GREEN: fix-e2e gaps; semantic-HTML pass.
+
+## Phase 6: Infra & Cleanup (subdomain-only)
+
+- [ ] 6.1 Create Dockerfiles for `Vitae.Api` + Angular-SSR server.
+- [ ] 6.2 **BLOCKED** pending Carlos: hosting (App Runner vs. ECS Fargate), subdomain (default `vitae.carlostangarife.com`), RDS — apex untouched.
+- [ ] 6.3 Resolve `docs/domain-model.md` open questions (#1, #3, #5); re-validate .NET 10/Angular 21 vs. MCP.

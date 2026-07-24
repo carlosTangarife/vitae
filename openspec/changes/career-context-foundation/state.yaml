@@ -1,0 +1,93 @@
+# SDD change DAG state — survives compaction. Human-readable; updated per phase.
+change: career-context-foundation
+title: Career Context Foundation
+store_mode: hybrid # files under openspec/ are source of truth; mirrored in Engram
+created: 2026-07-23
+updated: 2026-07-23
+
+# Phase DAG — status: pending | in-progress | done
+phases:
+  explore:
+    status: skipped # user-approved shortcut: exploration already refined into docs/
+    note: >-
+      Iteration-1 exploration/proposal already refined in docs/proposal-iteration-1.md,
+      docs/domain-model.md, docs/adr/0001. Step 0 question round skipped by approval.
+  propose:
+    status: done
+    artifact: openspec/changes/career-context-foundation/proposal.md
+    engram_topic: sdd/career-context-foundation/proposal
+  spec:
+    status: done
+    artifacts:
+      - openspec/changes/career-context-foundation/specs/career-domain-model/spec.md
+      - openspec/changes/career-context-foundation/specs/career-persistence-schema/spec.md
+      - openspec/changes/career-context-foundation/specs/career-data-ingestion/spec.md
+      - openspec/changes/career-context-foundation/specs/profile-read-api/spec.md
+      - openspec/changes/career-context-foundation/specs/profile-ssr-page/spec.md
+      - openspec/changes/career-context-foundation/specs/profile-seo/spec.md
+    engram_topic: sdd/career-context-foundation/spec
+  design:
+    status: done
+    artifact: openspec/changes/career-context-foundation/design.md
+    engram_topic: sdd/career-context-foundation/design
+  tasks:
+    status: done
+    artifact: openspec/changes/career-context-foundation/tasks.md
+    engram_topic: sdd/career-context-foundation/tasks
+  apply:
+    status: in-progress
+    note: >-
+      PR1 code complete: batch 1 (scaffold+test-infra+NetArchTest) done;
+      batch 2a (domain model, tasks 2.1/2.2) done; batch 2b (EF Core schema +
+      Testcontainers, tasks 2.3/2.4/2.5) done — 54/54 tests green on
+      Vitae.sln, including 16 Testcontainers-backed integration tests
+      against a real postgres:17-alpine container. Remaining work is PR2
+      (ingestion), PR3 (read API), PR4 (Angular SSR), PR5 (SEO), PR6 (infra —
+      blocked on Carlos's hosting/subdomain sign-off).
+    artifacts:
+      - backend/Vitae.sln
+      - backend/src/Vitae.Career.Domain/**
+      - backend/src/Vitae.Career.Application/**
+      - backend/src/Vitae.Career.Infrastructure/**
+      - backend/src/Vitae.Career.Infrastructure/Persistence/CareerDbContext.cs
+      - backend/src/Vitae.Career.Infrastructure/Persistence/CareerDbContextFactory.cs
+      - backend/src/Vitae.Career.Infrastructure/Persistence/Configurations/**
+      - backend/src/Vitae.Career.Infrastructure/Migrations/**
+      - backend/src/Vitae.Api/**
+      - backend/tests/Vitae.Career.Domain.Tests/**
+      - backend/tests/Vitae.Career.Application.Tests/**
+      - backend/tests/Vitae.Architecture.Tests/**
+      - backend/tests/Vitae.Api.Integration.Tests/**
+      - backend/tests/Vitae.Career.Infrastructure.Tests/**
+    engram_topic: sdd/career-context-foundation/apply-progress
+  verify:
+    status: in-progress
+    note: >-
+      verify.pr1: PASS. Scope = career-domain-model + career-persistence-schema
+      only (PR1's implemented capabilities). 14/14 requirements, 24/24
+      scenarios COMPLIANT; 54/54 tests green on a fresh `dotnet test
+      Vitae.sln` run (exit 0), including 16 real Testcontainers-backed
+      PostgreSQL integration tests against a live postgres:17-alpine
+      container (confirmed running, not skipped). Boundary rule confirmed
+      build-enforced (empirical RED on file + GREEN re-confirmed this run).
+      Zero CRITICAL/WARNING findings. career-data-ingestion, profile-read-api,
+      profile-ssr-page, profile-seo remain DEFERRED to PR2-PR5 — not gaps.
+      The change as a whole is NOT fully verified; only PR1's two capabilities
+      are. Re-run sdd-verify per future PR (PR2 ingestion next).
+    artifacts:
+      - openspec/changes/career-context-foundation/reports/verify-pr1.md
+    engram_topic: sdd/career-context-foundation/verify-report
+
+# Contract from proposal → sdd-spec. Each new capability becomes
+# openspec/specs/<name>/spec.md.
+capabilities:
+  new:
+    - career-domain-model
+    - career-persistence-schema
+    - career-data-ingestion
+    - profile-read-api
+    - profile-ssr-page
+    - profile-seo
+  modified: [] # openspec/specs/ is empty — no prior specs
+
+next_recommended: sdd-apply (PR1 verified PASS — career-domain-model + career-persistence-schema fully compliant, 54/54 tests green; proceed to PR2 ingestion, Phase 3 tasks 3.1-3.3, per the stacked-to-main chain strategy)

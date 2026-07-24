@@ -59,4 +59,7 @@ Thumbs.db
 .env.*
 *.local
 *.pem
+# Holds sensitive dev config (AI model API keys, secrets) — never commit.
+# Base appsettings.json stays committed but MUST remain secret-free.
+appsettings.Development.json
 appsettings.*.local.json

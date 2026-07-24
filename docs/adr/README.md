@@ -18,3 +18,4 @@ the earlier one, rather than an edit.
 | ADR | Title | Status |
 |---|---|---|
 | [0001](./0001-bounded-contexts-and-foundation-first.md) | Bounded contexts and foundation-first sequencing | Accepted |
+| [0002](./0002-configuration-and-environment-variables.md) | Configuration via the Options pattern, values from environment variables | Accepted |
