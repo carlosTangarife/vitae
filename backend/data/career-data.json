@@ -4,8 +4,8 @@
       "key": "sombra",
       "name": "Sombra",
       "industry": "Software Consultancy",
-      "country": null,
-      "description": null
+      "country": "Ukraine",
+      "description": "Global software development and AI consulting company founded in 2013 in Lviv, Ukraine, delivering solutions for clients across the United States, Canada, and Europe."
     },
     {
       "key": "avenue-code",
@@ -26,28 +26,28 @@
       "name": "Ceiba Software",
       "industry": "Software",
       "country": "Colombia",
-      "description": null
+      "description": "Medellin-based nearshore software development company (founded 2005) offering custom software, staff augmentation, and agile delivery teams; Great Place to Work and CMMI Level 5 certified."
     },
     {
       "key": "xpertgroup-sas",
       "name": "XpertGroup SAS",
       "industry": "Technology",
       "country": "Colombia",
-      "description": null
+      "description": "Colombian technology consulting firm focused on digital transformation, delivering custom software development, data analytics, and cloud solutions."
     },
     {
       "key": "newshore",
       "name": "Newshore",
       "industry": "Airline Software Solutions",
-      "country": null,
-      "description": null
+      "country": "Spain",
+      "description": "Barcelona-based travel technology company (founded 2008, now part of FLYR) providing e-commerce, booking, and content-management software for airlines."
     },
     {
       "key": "datasoft",
       "name": "Datasoft",
       "industry": "Software",
       "country": "Colombia",
-      "description": null
+      "description": "Software development company based in Manizales, Caldas, Colombia (founded 2002), building tailored solutions for the public sector, banking, and tax and payment processing."
     }
   ],
   "technologies": [
