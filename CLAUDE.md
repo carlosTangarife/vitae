@@ -54,6 +54,8 @@ canonical URLs + semantic HTML.
 
 ## Conventions (non-negotiable)
 
+Detailed, living engineering conventions: [`docs/conventions.md`](docs/conventions.md).
+
 - **Language:** every artifact — code, comments, identifiers, docs, commit
   messages, UI copy, tests — is written in **English**. (Conversation with the
   author may be in Spanish; artifacts are always English.)
@@ -71,6 +73,12 @@ canonical URLs + semantic HTML.
     injection). Docs: https://angular.dev/ai/mcp
   - **.NET:** use the **Microsoft Learn MCP** server for authoritative, current
     .NET 10 / ASP.NET Core guidance before writing backend code.
+- **Configuration:** values come from **environment variables** (prod: App
+  Runner from AWS; dev: `dotnet user-secrets` or the git-ignored
+  `appsettings.Development.json`). Consume via `IConfiguration` + the **Options
+  pattern** / `GetConnectionString` — never `Environment.GetEnvironmentVariable`
+  in application code. Base `appsettings.json` stays committed and free of
+  environment-specific values.
 
 ## Deployment
 
