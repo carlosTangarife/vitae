@@ -11,7 +11,7 @@ public sealed class Language
 {
     public Guid Id { get; }
     public string Name { get; }
-    public string? Level { get; }
+    public string? Level { get; private set; }
 
     private Language(Guid id, string name, string? level)
     {
@@ -26,4 +26,11 @@ public sealed class Language
 
         return new Language(Guid.NewGuid(), name, level);
     }
+
+    /// <summary>
+    /// Updates the mutable proficiency level in place. <see cref="Name"/> is
+    /// the natural key and is never changed here. Additive support for
+    /// idempotent ingestion re-runs.
+    /// </summary>
+    public void UpdateDetails(string? level) => Level = level;
 }

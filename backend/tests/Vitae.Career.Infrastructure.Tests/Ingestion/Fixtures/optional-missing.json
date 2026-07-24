@@ -1,0 +1,51 @@
+{
+  "companies": [
+    {
+      "key": "nowebco",
+      "name": "NoWeb Co",
+      "industry": "Consulting",
+      "country": "Remote",
+      "website": null,
+      "description": "A company with no website on file."
+    }
+  ],
+  "technologies": [],
+  "skills": [],
+  "profile": {
+    "firstName": "Grace",
+    "lastName": "Hopper",
+    "headline": "Engineer",
+    "summary": "Currently employed, no end date.",
+    "email": "grace@example.com",
+    "location": null,
+    "linkedIn": null,
+    "gitHub": null,
+    "website": null,
+    "yearsOfExperience": null,
+    "currentRole": "Engineer",
+    "profilePicture": null,
+    "experiences": [
+      {
+        "companyKey": "nowebco",
+        "title": "Engineer",
+        "startDate": "2023-01-01",
+        "current": true,
+        "endDate": null,
+        "employmentType": null,
+        "summary": null,
+        "businessDomain": null,
+        "architectureOverview": null,
+        "teamSize": null,
+        "methodology": null,
+        "achievementsSummary": null,
+        "skills": [],
+        "projects": []
+      }
+    ],
+    "certifications": [],
+    "educations": [],
+    "languages": [],
+    "articles": [],
+    "talks": []
+  }
+}

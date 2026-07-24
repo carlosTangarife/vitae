@@ -10,9 +10,9 @@ public sealed class Achievement
     public Guid Id { get; }
     public Project Project { get; }
     public string Title { get; }
-    public string? Description { get; }
-    public string? BusinessImpact { get; }
-    public string? Metrics { get; }
+    public string? Description { get; private set; }
+    public string? BusinessImpact { get; private set; }
+    public string? Metrics { get; private set; }
 
     /// <summary>
     /// EF Core materialization-only constructor — see the equivalent remark
@@ -57,5 +57,17 @@ public sealed class Achievement
         var achievement = new Achievement(Guid.NewGuid(), project, title, description, businessImpact, metrics);
         project.AddAchievement(achievement);
         return achievement;
+    }
+
+    /// <summary>
+    /// Updates the mutable fields in place. The natural key (Project + Title)
+    /// is never changed here. Additive support for idempotent ingestion
+    /// re-runs.
+    /// </summary>
+    public void UpdateDetails(string? description, string? businessImpact, string? metrics)
+    {
+        Description = description;
+        BusinessImpact = businessImpact;
+        Metrics = metrics;
     }
 }

@@ -1,0 +1,198 @@
+{
+  "companies": [
+    {
+      "key": "acme",
+      "name": "Acme Corp",
+      "industry": "Software",
+      "country": "USA",
+      "website": "https://acme.example.com",
+      "description": "A software company."
+    },
+    {
+      "key": "globex",
+      "name": "Globex",
+      "industry": "Logistics",
+      "country": "Canada",
+      "website": null,
+      "description": "A logistics company."
+    }
+  ],
+  "technologies": [
+    {
+      "key": "csharp",
+      "name": "C#",
+      "category": "Language",
+      "officialWebsite": "https://dotnet.microsoft.com",
+      "description": ".NET language."
+    },
+    {
+      "key": "postgres",
+      "name": "PostgreSQL",
+      "category": "Database",
+      "officialWebsite": "https://www.postgresql.org",
+      "description": "Relational database."
+    },
+    {
+      "key": "angular",
+      "name": "Angular",
+      "category": "Framework",
+      "officialWebsite": "https://angular.dev",
+      "description": "Web framework."
+    }
+  ],
+  "skills": [
+    {
+      "key": "ddd",
+      "name": "Domain-Driven Design",
+      "category": "Architecture",
+      "description": "Modeling complex domains."
+    },
+    {
+      "key": "tdd",
+      "name": "Test-Driven Development",
+      "category": "Practice",
+      "description": "Test-first development."
+    },
+    {
+      "key": "leadership",
+      "name": "Technical Leadership",
+      "category": "Soft Skill",
+      "description": "Leading engineering teams."
+    }
+  ],
+  "profile": {
+    "firstName": "Ada",
+    "lastName": "Lovelace",
+    "headline": "Principal Engineer",
+    "summary": "Builds resilient distributed systems.",
+    "email": "ada@example.com",
+    "location": "London, UK",
+    "linkedIn": "https://linkedin.com/in/ada",
+    "gitHub": "https://github.com/ada",
+    "website": "https://ada.example.com",
+    "yearsOfExperience": 12,
+    "currentRole": "Principal Engineer",
+    "profilePicture": "https://example.com/ada.png",
+    "experiences": [
+      {
+        "companyKey": "acme",
+        "title": "Principal Engineer",
+        "startDate": "2022-03-01",
+        "current": true,
+        "endDate": null,
+        "employmentType": "Full-time",
+        "summary": "Leads the platform group.",
+        "businessDomain": "Insurance",
+        "architectureOverview": "Event-driven microservices.",
+        "teamSize": 10,
+        "methodology": "Kanban",
+        "achievementsSummary": "Scaled the platform.",
+        "skills": [
+          { "skillKey": "ddd", "level": "Expert", "years": 8 },
+          { "skillKey": "leadership", "level": "Advanced", "years": 5 }
+        ],
+        "projects": [
+          {
+            "name": "Platform Rebuild",
+            "description": "Rebuilt the core platform.",
+            "businessProblem": "Legacy monolith slowed delivery.",
+            "solution": "Modular service architecture.",
+            "architecture": "Clean Architecture + DDD.",
+            "businessImpact": "Doubled deployment frequency.",
+            "startDate": "2022-04-01",
+            "endDate": null,
+            "repository": "https://github.com/acme/platform",
+            "demo": null,
+            "status": "In Progress",
+            "responsibilities": [
+              { "description": "Define the module boundaries.", "order": 0, "category": "Architecture" },
+              { "description": "Mentor the team on DDD.", "order": 1, "category": "Leadership" }
+            ],
+            "achievements": [
+              {
+                "title": "Zero-downtime migration",
+                "description": "Migrated with no downtime.",
+                "businessImpact": "No lost revenue.",
+                "metrics": "0 min downtime"
+              }
+            ],
+            "technologies": [
+              { "techKey": "csharp", "yearsUsed": 8, "role": "Primary language", "level": "Expert", "notes": "Backend services." },
+              { "techKey": "postgres", "yearsUsed": 6, "role": "Datastore", "level": "Advanced", "notes": "Primary database." }
+            ]
+          }
+        ]
+      },
+      {
+        "companyKey": "globex",
+        "title": "Senior Engineer",
+        "startDate": "2018-01-15",
+        "current": false,
+        "endDate": "2022-02-28",
+        "employmentType": "Full-time",
+        "summary": "Built logistics tooling.",
+        "businessDomain": "Logistics",
+        "architectureOverview": "Monolith with async workers.",
+        "teamSize": 6,
+        "methodology": "Scrum",
+        "achievementsSummary": "Delivered the routing engine.",
+        "skills": [
+          { "skillKey": "tdd", "level": "Advanced", "years": 6 }
+        ],
+        "projects": [
+          {
+            "name": "Routing Engine",
+            "description": "Optimized delivery routes.",
+            "businessProblem": "Routes were planned manually.",
+            "solution": "Automated route optimization.",
+            "architecture": "Layered architecture.",
+            "businessImpact": "Cut fuel costs by 15%.",
+            "startDate": "2018-03-01",
+            "endDate": "2020-06-30",
+            "repository": "https://github.com/globex/routing",
+            "demo": "https://demo.globex.example.com",
+            "status": "Completed",
+            "responsibilities": [
+              { "description": "Design the routing algorithm.", "order": 0, "category": "Engineering" }
+            ],
+            "achievements": [
+              {
+                "title": "15% fuel reduction",
+                "description": "Reduced fleet fuel usage.",
+                "businessImpact": "Lower operating costs.",
+                "metrics": "15% fuel cut"
+              }
+            ],
+            "technologies": [
+              { "techKey": "angular", "yearsUsed": 3, "role": "Frontend", "level": "Intermediate", "notes": "Operations dashboard." }
+            ]
+          }
+        ]
+      }
+    ],
+    "certifications": [
+      {
+        "name": "AWS Certified Solutions Architect",
+        "provider": "AWS",
+        "credentialUrl": "https://aws.example.com/cert",
+        "issueDate": "2019-05-01",
+        "expirationDate": "2022-05-01"
+      }
+    ],
+    "educations": [
+      {
+        "institution": "State University",
+        "degree": "B.Sc. Computer Science",
+        "startDate": "2006-09-01",
+        "endDate": "2010-06-30",
+        "description": "Undergraduate degree."
+      }
+    ],
+    "languages": [
+      { "name": "English", "level": "Native" },
+      { "name": "Spanish", "level": "Professional" }
+    ],
+    "articles": [],
+    "talks": []
+  }
+}

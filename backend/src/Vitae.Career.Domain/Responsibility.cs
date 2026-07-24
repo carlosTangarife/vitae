@@ -10,8 +10,8 @@ public sealed class Responsibility
 {
     public Guid Id { get; }
     public Project Project { get; }
-    public string Description { get; }
-    public string? Category { get; }
+    public string Description { get; private set; }
+    public string? Category { get; private set; }
     public int Order { get; }
 
     /// <summary>
@@ -44,5 +44,19 @@ public sealed class Responsibility
         var responsibility = new Responsibility(Guid.NewGuid(), project, description, category, order);
         project.AddResponsibility(responsibility);
         return responsibility;
+    }
+
+    /// <summary>
+    /// Updates the mutable fields in place, re-validating the required
+    /// <see cref="Description"/> exactly as <see cref="Create"/> does. The
+    /// natural key (Project + Order) is never changed here. Additive support
+    /// for idempotent ingestion re-runs.
+    /// </summary>
+    public void UpdateDetails(string description, string? category)
+    {
+        Guard.AgainstNullOrWhiteSpace(description, "Responsibility.Description");
+
+        Description = description;
+        Category = category;
     }
 }

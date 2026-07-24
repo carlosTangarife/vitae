@@ -9,8 +9,8 @@ public sealed class Skill
 {
     public Guid Id { get; }
     public string Name { get; }
-    public string? Category { get; }
-    public string? Description { get; }
+    public string? Category { get; private set; }
+    public string? Description { get; private set; }
 
     private Skill(Guid id, string name, string? category, string? description)
     {
@@ -25,5 +25,16 @@ public sealed class Skill
         Guard.AgainstNullOrWhiteSpace(name, "Skill.Name");
 
         return new Skill(Guid.NewGuid(), name, category, description);
+    }
+
+    /// <summary>
+    /// Updates the mutable descriptive fields in place. <see cref="Name"/> is
+    /// the natural key and is never changed here. Additive support for
+    /// idempotent ingestion re-runs.
+    /// </summary>
+    public void UpdateDetails(string? category, string? description)
+    {
+        Category = category;
+        Description = description;
     }
 }

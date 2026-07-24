@@ -45,8 +45,8 @@ Chain strategy: stacked-to-main
 
 ## Phase 3: Ingestion
 
-- [ ] 3.1 RED: full/absent-optional coverage; parent-before-child; idempotent-re-run; invalid/temporal reported-skipped; optional-field-tolerance; completeness.
-- [ ] 3.2 GREEN: ingestion command — parent-before-child, upsert-by-natural-key, error collection.
+- [x] 3.1 RED: full/absent-optional coverage; parent-before-child; idempotent-re-run; invalid/temporal reported-skipped; optional-field-tolerance; completeness. — PR2, done. 7 integration test classes (one per ingestion spec Requirement) + 6 synthetic JSON fixtures under `Vitae.Career.Infrastructure.Tests/Ingestion/`, reusing the PR1 Testcontainers `postgres:17-alpine` fixture. Compile-fail RED (CS0234/CS0246 on the absent `Vitae.Career.Infrastructure.Ingestion` API) verified before GREEN.
+- [x] 3.2 GREEN: ingestion command — parent-before-child, upsert-by-natural-key, error collection. — PR2, done. `CareerIngestionService` (+ `CanonicalDataset` DTOs, System.Text.Json reader, `IngestionResult`/`IngestionError`) under `Vitae.Career.Infrastructure/Ingestion/`: DB-query upsert by natural key, parent-before-child order, validate-before-`Add` with error collection + skip/continue, never creates a `Document` (Career boundary). Additive, invariant-revalidating domain `UpdateDetails` methods added for in-place updates; NetArchTest still green. 64/64 solution tests green.
 - [ ] 3.3 GREEN: run against real data; verify counts + no out-of-scope entities.
 
 ## Phase 4: Read API
