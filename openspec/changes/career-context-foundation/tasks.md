@@ -51,9 +51,9 @@ Chain strategy: stacked-to-main
 
 ## Phase 4: Read API
 
-- [ ] 4.1 RED: full/partial retrieval; OpenAPI; read-only; not-found; `Order` sort; Career-boundary.
-- [ ] 4.2 GREEN: `GET /api/profile` use case+DTO; wire-OpenAPI; 404; apply-sort.
-- [ ] 4.3 GREEN: generate Angular TS client from OpenAPI doc.
+- [x] 4.1 RED: full/partial retrieval; OpenAPI; read-only; not-found; `Order` sort; Career-boundary. — PR3, done (commit 3761386). 7 integration test classes (one per profile-read-api Requirement) via Kestrel `WebApplicationFactory<Program>` + `postgres:17-alpine` Testcontainers; compile-fail RED (CS0246) on the absent `Vitae.Career.Application.ProfileResponse` DTO before any production code.
+- [x] 4.2 GREEN: `GET /api/profile` use case+DTO; wire-OpenAPI; 404; apply-sort. — PR3, done (commit 3761386). Singleton endpoint → composite `ProfileResponse` (all collections always present; `DateOnly` as `yyyy-MM-dd`). `IProfileReader` port + `GetProfileQuery` use case (Application, previously empty); EF `ProfileReader` (`AsNoTracking`+`AsSplitQuery`+full Include graph + in-memory Technology/Skill name join) + `AddCareerInfrastructure` DI ext (Infrastructure). Connection string via `IOptions<CareerDatabaseOptions>` bound from the `ConnectionStrings` section, lazy (no `ValidateOnStart` — keeps `/health` DB-independent). Read-only (never migrates). Ordering: responsibilities by `Order` ASC; experiences + projects by `StartDate` DESC. 73/73 solution tests green.
+- [x] 4.3 GREEN: generate Angular TS client from OpenAPI doc. — PR3, done (commit 692b588). Build-time OpenAPI emission (`Microsoft.Extensions.ApiDescription.Server`, PrivateAssets) → `frontend/api-client/openapi.json` (OpenAPI 3.1.1, `/api/profile` + `ProfileResponse`). Typed client generated with `ng-openapi-gen` 1.0.5 (Node, no Java): 13 DTO models + `providedIn:'root'` operations (`getProfile`, `getHealth`), standalone-friendly (no NgModule) + regeneration README. Committed as SOURCE per owner decision; the Angular workspace (task 1.4) lands in PR4, which compiles + wires + verifies the client. Pure-TS models type-check clean (`tsc --strict`).
 
 ## Phase 5: SSR + SEO
 
